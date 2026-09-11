@@ -23,7 +23,7 @@ export const PERSONAL = {
   headline: "Exited Founder. HealthTech Operator. Venture Builder.",
   tagline:
     "I've spent 15+ years turning medical expertise into software that scales — 75+ digital health products shipped, one company built and exited. Now I'm building what's next in preventive health and longevity.",
-  email: "piotr.zajac@me.com",
+  email: "piotr@piotrzajac.eu",
   linkedin: "https://linkedin.com/in/zajacp",
   newsletter:
     "https://www.linkedin.com/newsletters/healthtech-pulse-7069731560584826881/",
