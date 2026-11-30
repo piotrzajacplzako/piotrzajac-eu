@@ -25,6 +25,8 @@ export const PERSONAL = {
     "I've spent 15+ years turning medical expertise into software that scales — 75+ digital health products shipped, one company built and exited. Now I'm building what's next in preventive health and longevity.",
   email: "piotr@piotrzajac.eu",
   linkedin: "https://linkedin.com/in/zajacp",
+  x: "https://x.com/zajacpio",
+  xHandle: "zajacpio",
   newsletter:
     "https://www.linkedin.com/newsletters/healthtech-pulse-7069731560584826881/",
   location: "Kraków, Poland",
@@ -237,7 +239,7 @@ export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Journey", href: "#journey" },
   { label: "Ventures", href: "#ventures" },
-  { label: "Newsletter", href: "#newsletter" },
+  { label: "Writing", href: "#newsletter" },
   { label: "Contact", href: "#contact" },
 ];
 
