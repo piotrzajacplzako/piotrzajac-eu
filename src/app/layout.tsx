@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import MotionProvider from "@/components/MotionProvider";
 import {
   PERSONAL,
   SITE_URL,
+  CLOUDFLARE_ANALYTICS_TOKEN,
   SITE_TITLE,
   SITE_DESCRIPTION,
 } from "@/lib/constants";
@@ -168,7 +169,14 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>{children}</MotionProvider>
-        <Analytics />
+        {CLOUDFLARE_ANALYTICS_TOKEN && (
+          // Cloudflare Web Analytics: free, cookieless page-view analytics.
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN })}
+          />
+        )}
       </body>
     </html>
   );
