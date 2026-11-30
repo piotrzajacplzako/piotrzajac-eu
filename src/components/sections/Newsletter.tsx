@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { PERSONAL, fadeInUp } from "@/lib/constants";
 import Button from "@/components/ui/Button";
+import XTimeline from "@/components/ui/XTimeline";
 
 export default function Newsletter() {
   return (
@@ -10,7 +11,7 @@ export default function Newsletter() {
       <div className="max-w-5xl mx-auto px-6 py-20 md:py-24">
         <div className="grid md:grid-cols-5 gap-10 md:items-center">
           <motion.div className="md:col-span-3" {...fadeInUp}>
-            <p className="overline-label mb-4">04 — Newsletter</p>
+            <p className="overline-label mb-4">04 — Writing</p>
             <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-text-primary mb-4">
               HealthTech Pulse
             </h2>
@@ -32,6 +33,26 @@ export default function Newsletter() {
               Subscribe on LinkedIn
             </Button>
           </motion.div>
+        </div>
+
+        {/* Latest posts on X */}
+        <div className="mt-16 pt-12 border-t border-border grid md:grid-cols-5 gap-10">
+          <motion.div className="md:col-span-2" {...fadeInUp}>
+            <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-text-primary mb-4">
+              Latest on X
+            </h3>
+            <p className="text-text-secondary text-base leading-relaxed mb-8">
+              Shorter, faster thoughts on HealthTech, founder life and what
+              I&apos;m building next.
+            </p>
+            <Button href={PERSONAL.x} variant="secondary" external>
+              Follow @{PERSONAL.xHandle}
+            </Button>
+          </motion.div>
+
+          <div className="md:col-span-3">
+            <XTimeline handle={PERSONAL.xHandle} profileUrl={PERSONAL.x} />
+          </div>
         </div>
       </div>
     </section>

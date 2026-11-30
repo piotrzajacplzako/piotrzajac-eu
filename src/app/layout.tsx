@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
+import { PERSONAL } from "@/lib/constants";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: `@${PERSONAL.xHandle}`,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
@@ -91,7 +93,7 @@ export default function RootLayout({
                 addressLocality: "Kraków",
                 addressCountry: "PL",
               },
-              sameAs: ["https://linkedin.com/in/zajacp"],
+              sameAs: [PERSONAL.linkedin, PERSONAL.x],
             }),
           }}
         />

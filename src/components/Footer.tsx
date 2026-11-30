@@ -26,6 +26,14 @@ export default function Footer() {
           >
             LinkedIn
           </a>
+          <a
+            href={PERSONAL.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-slide text-sm text-text-muted hover:text-accent"
+          >
+            X
+          </a>
         </nav>
       </div>
     </footer>
