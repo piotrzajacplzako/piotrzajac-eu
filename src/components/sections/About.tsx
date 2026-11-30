@@ -41,7 +41,7 @@ export default function About() {
             <div className="relative w-64 h-80 md:w-72 md:h-96 rounded-2xl overflow-hidden border border-border shadow-sm">
               <Image
                 src="/photo.jpg"
-                alt="Piotr Zając"
+                alt="Portrait of Piotr Zając, HealthTech founder and operator"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 256px, 288px"

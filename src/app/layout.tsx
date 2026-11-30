@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
-import { PERSONAL } from "@/lib/constants";
+import {
+  PERSONAL,
+  SITE_URL,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+} from "@/lib/constants";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,14 +22,14 @@ const fraunces = Fraunces({
   axes: ["opsz"],
 });
 
-const SITE_TITLE = "Piotr Zając — HealthTech Founder, Operator & Venture Builder";
-const SITE_DESCRIPTION =
-  "Exited founder of Untitled Kingdom, HealthTech Director at Monterail. 15+ years and 75+ digital health products shipped — now building ventures in preventive medicine and longevity.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://piotrzajac.eu"),
+  metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/llms.txt" },
+  },
   keywords: [
     "Piotr Zając",
     "HealthTech",
@@ -35,15 +40,17 @@ export const metadata: Metadata = {
     "longevity",
     "founder",
   ],
-  authors: [{ name: "Piotr Zając", url: "https://piotrzajac.eu" }],
-  creator: "Piotr Zając",
+  authors: [{ name: PERSONAL.fullName, url: SITE_URL }],
+  creator: PERSONAL.fullName,
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://piotrzajac.eu",
-    siteName: "Piotr Zając",
+    url: "/",
+    siteName: PERSONAL.fullName,
     locale: "en_US",
-    type: "website",
+    type: "profile",
+    firstName: PERSONAL.name,
+    lastName: PERSONAL.surname,
   },
   twitter: {
     card: "summary_large_image",
@@ -51,7 +58,92 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: SITE_URL,
+      name: PERSONAL.fullName,
+      inLanguage: "en",
+      publisher: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: SITE_URL,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": PERSON_ID },
+    },
+    {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: PERSONAL.fullName,
+      givenName: PERSONAL.name,
+      familyName: PERSONAL.surname,
+      url: SITE_URL,
+      image: `${SITE_URL}/photo.jpg`,
+      email: `mailto:${PERSONAL.email}`,
+      jobTitle: "HealthTech Director",
+      description: SITE_DESCRIPTION,
+      worksFor: {
+        "@type": "Organization",
+        name: "Monterail",
+        url: "https://www.monterail.com",
+      },
+      memberOf: {
+        "@type": "Organization",
+        name: "Entrepreneurs' Organization",
+        url: "https://www.eonetwork.org",
+      },
+      knowsAbout: [
+        "HealthTech",
+        "Digital health product development",
+        "FDA and MDR compliance",
+        "Connected medical devices",
+        "Remote patient monitoring",
+        "Digital therapeutics",
+        "FemTech",
+        "Preventive medicine",
+        "Longevity",
+        "Venture building",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kraków",
+        addressCountry: "PL",
+      },
+      sameAs: [PERSONAL.linkedin, PERSONAL.x],
+    },
+    {
+      "@type": "Organization",
+      name: "Untitled Kingdom",
+      description:
+        "HealthTech software company founded in Kraków in 2012; acquired by Monterail in December 2024.",
+      foundingDate: "2012",
+      foundingLocation: { "@type": "Place", name: "Kraków, Poland" },
+      founder: { "@id": PERSON_ID },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -64,38 +156,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Piotr Zając",
-              url: "https://piotrzajac.eu",
-              jobTitle: "HealthTech Director",
-              description: SITE_DESCRIPTION,
-              worksFor: {
-                "@type": "Organization",
-                name: "Monterail",
-              },
-              memberOf: {
-                "@type": "Organization",
-                name: "Entrepreneurs' Organization",
-              },
-              knowsAbout: [
-                "HealthTech",
-                "Digital health product development",
-                "FDA and MDR compliance",
-                "Preventive medicine",
-                "Longevity",
-                "Venture building",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Kraków",
-                addressCountry: "PL",
-              },
-              sameAs: [PERSONAL.linkedin, PERSONAL.x],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body className="min-h-screen bg-background text-text-primary">
