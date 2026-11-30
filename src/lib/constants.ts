@@ -16,6 +16,14 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+export const SITE_URL = "https://www.piotrzajac.eu";
+
+export const SITE_TITLE =
+  "Piotr Zając — HealthTech Founder, Operator & Venture Builder";
+
+export const SITE_DESCRIPTION =
+  "Exited founder of Untitled Kingdom, HealthTech Director at Monterail. 15+ years and 75+ digital health products shipped — now building ventures in preventive medicine and longevity.";
+
 export const PERSONAL = {
   name: "Piotr",
   surname: "Zając",
