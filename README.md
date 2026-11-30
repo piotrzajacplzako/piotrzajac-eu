@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# piotrzajac.eu
 
-## Getting Started
+Personal site of Piotr Zając: a single static page built with Next.js
+(App Router), React, Tailwind CSS 4 and framer-motion.
 
-First, run the development server:
+Live at https://www.piotrzajac.eu
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js in this repo is newer than most training data. Check the bundled docs in
+`node_modules/next/dist/docs/` before changing framework code (see `AGENTS.md`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Nearly all copy lives in `src/lib/constants.ts`: bio, roles, journey, stats,
+links and the site URL, title and description. Sections in
+`src/components/sections/` render it, and `/llms.txt` is generated from the same
+data, so edit the constants rather than the components.
 
-## Learn More
+## Hosting and deployment
 
-To learn more about Next.js, take a look at the following resources:
+- **Vercel** project `piotrzajac-eu`. Pushing to `main` deploys to production;
+  pull requests get preview deployments.
+- **Domains:** `www.piotrzajac.eu` is the primary host. `piotrzajac.eu` redirects
+  to it with a permanent 308, set in the Vercel domain settings.
+- **Cloudflare** hosts DNS and proxies the site (orange cloud). Cloudflare
+  settings that affect the site:
+  - **Analytics:** visitor stats come from Cloudflare (Analytics & Logs). There
+    is no analytics script in the code.
+  - **AI Crawl Control:** AI crawlers are allowed and Cloudflare's managed
+    `robots.txt` is off, so the app's own `robots.txt` applies. Turning either
+    back on blocks AI search and assistant bots.
+  - **Email Address Obfuscation** (Scrape Shield) rewrites the email in the
+    page HTML.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO and AI discoverability
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Purpose |
+|---|---|
+| `src/app/layout.tsx` | Metadata (canonical, Open Graph, Twitter card) and JSON-LD graph: WebSite, ProfilePage, Person, Untitled Kingdom |
+| `src/app/opengraph-image.tsx` | Generated social share image |
+| `src/app/sitemap.ts` | `/sitemap.xml` |
+| `src/app/robots.ts` | `/robots.txt`; explicitly allows AI crawlers |
+| `src/app/llms.txt/route.ts` | `/llms.txt`: Markdown summary for AI tools, built at deploy time |
 
-## Deploy on Vercel
+Google Search Console and Bing Webmaster Tools are set up for the
+`piotrzajac.eu` domain with the sitemap submitted.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Decisions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **No embedded X timeline.** X's profile timeline widget is rate-limited for
+  logged-out visitors and relies on third-party cookies, so it mostly rendered
+  empty. The site links to the X profile instead.
+- **No Vercel Web Analytics.** It is usage-billed on the Pro team; Cloudflare
+  analytics is free and already available through the proxy.
