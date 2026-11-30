@@ -18,10 +18,6 @@ import type { LucideIcon } from "lucide-react";
 
 export const SITE_URL = "https://www.piotrzajac.eu";
 
-// Public site token from Cloudflare dashboard → Analytics & Logs → Web Analytics.
-// It is visible in the page source by design. Empty string disables tracking.
-export const CLOUDFLARE_ANALYTICS_TOKEN = "";
-
 export const SITE_TITLE =
   "Piotr Zając — HealthTech Founder, Operator & Venture Builder";
 
