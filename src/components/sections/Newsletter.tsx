@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { PERSONAL, fadeInUp } from "@/lib/constants";
 import Button from "@/components/ui/Button";
-import XTimeline from "@/components/ui/XTimeline";
 
 export default function Newsletter() {
   return (
@@ -35,24 +34,29 @@ export default function Newsletter() {
           </motion.div>
         </div>
 
-        {/* Latest posts on X */}
-        <div className="mt-16 pt-12 border-t border-border grid md:grid-cols-5 gap-10">
-          <motion.div className="md:col-span-2" {...fadeInUp}>
+        {/* X */}
+        <div className="mt-16 pt-12 border-t border-border grid md:grid-cols-5 gap-10 md:items-center">
+          <motion.div className="md:col-span-3" {...fadeInUp}>
             <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-text-primary mb-4">
-              Latest on X
+              On X
             </h3>
-            <p className="text-text-secondary text-base leading-relaxed mb-8">
+            <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-xl">
               Shorter, faster thoughts on HealthTech, founder life and what
               I&apos;m building next.
             </p>
+          </motion.div>
+
+          <motion.div
+            className="md:col-span-2 md:text-right"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
             <Button href={PERSONAL.x} variant="secondary" external>
               Follow @{PERSONAL.xHandle}
             </Button>
           </motion.div>
-
-          <div className="md:col-span-3">
-            <XTimeline handle={PERSONAL.xHandle} profileUrl={PERSONAL.x} />
-          </div>
         </div>
       </div>
     </section>
