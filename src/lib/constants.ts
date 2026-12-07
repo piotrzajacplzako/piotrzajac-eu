@@ -22,7 +22,7 @@ export const SITE_TITLE =
   "Piotr Zając — HealthTech Founder, Operator & Venture Builder";
 
 export const SITE_DESCRIPTION =
-  "Exited founder of Untitled Kingdom, HealthTech Director at Monterail. 15+ years and 75+ digital health products shipped — now building ventures in preventive medicine and longevity.";
+  "Exited founder of Untitled Kingdom, HealthTech Director at Monterail. 15+ years in software, in HealthTech since 2013 — 75+ digital health products shipped, now building ventures in preventive medicine and longevity.";
 
 export const PERSONAL = {
   name: "Piotr",
@@ -30,7 +30,7 @@ export const PERSONAL = {
   fullName: "Piotr Zając",
   headline: "Exited Founder. HealthTech Operator. Venture Builder.",
   tagline:
-    "I've spent 15+ years turning medical expertise into software that scales — 75+ digital health products shipped, one company built and exited. Now I'm building what's next in preventive health and longevity.",
+    "I've spent 15+ years building software that scales — in HealthTech since 2013, with 75+ digital health products shipped and one company built and exited. Now I'm building what's next in preventive health and longevity.",
   email: "piotr@piotrzajac.eu",
   linkedin: "https://linkedin.com/in/zajacp",
   x: "https://x.com/zajacpio",
@@ -183,7 +183,7 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { value: "15+", label: "years in HealthTech" },
+  { value: "15+", label: "years in software" },
   { value: "75+", label: "digital health products shipped" },
   { value: "13", label: "years as founder & CEO" },
   { value: "1", label: "successful exit — Dec 2024" },

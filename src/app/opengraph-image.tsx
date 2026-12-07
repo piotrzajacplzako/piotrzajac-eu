@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             marginBottom: 48,
           }}
         >
-          15+ years and 75+ digital health products shipped — building the
+          15+ years in software, in HealthTech since 2013 — building the
           future of preventive health and longevity.
         </div>
         <div
